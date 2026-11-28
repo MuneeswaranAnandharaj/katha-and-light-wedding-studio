@@ -1,0 +1,152 @@
+import { Film, MapPin, Play } from 'lucide-react';
+import { FEATURED_FILM, SECONDARY_FILMS } from '../data/filmsData';
+
+export default function CinemaSection({ onPlayFilm }) {
+  return (
+    <section id="films" className="bg-[#161514] py-20 sm:py-24 lg:py-28 text-[#F7F4EF]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Darkroom Header */}
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[#C4A46D]">
+              <Film className="h-4 w-4" strokeWidth={1.4} />
+              <span className="editorial-eyebrow">Wedding Cinema &amp; Teaser Films</span>
+            </div>
+            <h2 className="mt-3 font-editorial text-3xl sm:text-4xl lg:text-[2.85rem] font-normal text-[#F7F4EF]">
+              4K stories cut to live <span className="italic text-[#C4A46D]">vows &amp; music</span>
+            </h2>
+          </div>
+
+          <p className="max-w-md text-sm leading-relaxed text-[#F7F4EF]/70">
+            Crafted on full-frame cinema cameras with natural audio capture—the priest&apos;s
+            chants, ocean wind, and unguarded speeches woven into timeless short films.
+          </p>
+        </div>
+
+        {/* Featured 16:9 Widescreen Film Cover Card */}
+        <div className="mt-12">
+          <article
+            onClick={() => onPlayFilm(FEATURED_FILM)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onPlayFilm(FEATURED_FILM);
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label={`Play featured wedding teaser film: ${FEATURED_FILM.title}`}
+            className="group relative aspect-video w-full overflow-hidden rounded-sm border border-[#2D2926] bg-[#201E1C] cursor-pointer"
+          >
+            <img
+              src={FEATURED_FILM.coverSrc}
+              alt={FEATURED_FILM.title}
+              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#161514]/92 via-[#161514]/35 to-[#161514]/30" />
+
+            {/* Top Label */}
+            <div className="absolute left-5 top-5 sm:left-8 sm:top-8 flex items-center gap-2.5 rounded-full border border-[#F7F4EF]/20 bg-[#161514]/65 px-3.5 py-1.5 text-[10px] font-medium tracking-[0.18em] uppercase text-[#C4A46D] backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B5654D]" />
+              <span>Featured Film · {FEATURED_FILM.duration}</span>
+            </div>
+
+            {/* Animated Center Play Teaser Button */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="relative flex items-center gap-4">
+                <span className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center">
+                  <span className="animate-pulse-ring absolute inset-0 rounded-full border border-[#C4A46D]/70" />
+                  <span className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full border border-[#F7F4EF]/50 bg-[#161514]/60 text-[#F7F4EF] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#B5654D] group-hover:bg-[#B5654D]">
+                    <Play className="ml-1 h-6 w-6 sm:h-7 sm:w-7 fill-current" strokeWidth={1.4} />
+                  </span>
+                </span>
+                <span className="hidden sm:inline-block rounded-full border border-[#F7F4EF]/20 bg-[#161514]/60 px-4 py-1.5 text-xs font-medium tracking-[0.16em] uppercase text-[#F7F4EF] backdrop-blur-sm transition-colors group-hover:border-[#C4A46D]/70 group-hover:text-[#C4A46D]">
+                  Play Teaser
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom Caption */}
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#C4A46D]">
+                  {FEATURED_FILM.tag}
+                </p>
+                <h3 className="mt-1 font-serif text-2xl sm:text-4xl font-normal text-[#F7F4EF]">
+                  {FEATURED_FILM.title}
+                </h3>
+                <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-[#F7F4EF]/75 hidden sm:block">
+                  {FEATURED_FILM.description}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1.5 text-xs text-[#F7F4EF]/75 shrink-0">
+                <MapPin className="h-3.5 w-3.5 text-[#B5654D]" strokeWidth={1.5} />
+                <span>{FEATURED_FILM.location}</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        {/* 2 Smaller Wedding Film Cards Below */}
+        <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2">
+          {SECONDARY_FILMS.map((film) => (
+            <article
+              key={film.id}
+              onClick={() => onPlayFilm(film)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onPlayFilm(film);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Play wedding film: ${film.title}`}
+              className="group relative overflow-hidden rounded-sm border border-[#2D2926] bg-[#201E1C] cursor-pointer"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src={film.coverSrc}
+                  alt={film.title}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161514]/92 via-[#161514]/25 to-transparent" />
+
+                <div className="absolute right-5 top-5 rounded-full border border-[#F7F4EF]/20 bg-[#161514]/65 px-3 py-1 text-[10px] tracking-[0.16em] uppercase text-[#F7F4EF]/85 backdrop-blur-sm">
+                  {film.duration}
+                </div>
+
+                {/* Play Button */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F7F4EF]/45 bg-[#161514]/60 text-[#F7F4EF] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#B5654D] group-hover:bg-[#B5654D]">
+                    <Play className="ml-0.5 h-5 w-5 fill-current" strokeWidth={1.5} />
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#C4A46D]">
+                    {film.tag}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-[#F7F4EF]/65">
+                    <MapPin className="h-3 w-3 text-[#B5654D]" strokeWidth={1.5} />
+                    {film.location}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-serif text-2xl sm:text-[1.7rem] font-normal text-[#F7F4EF] group-hover:text-[#C4A46D] transition-colors">
+                  {film.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#F7F4EF]/70">
+                  {film.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
