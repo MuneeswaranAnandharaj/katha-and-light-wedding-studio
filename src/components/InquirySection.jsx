@@ -114,25 +114,25 @@ export default function InquirySection({ preselectedCollection }) {
   return (
     <section
       id="inquiry"
-      className="bg-[#F4EFE8]/75 py-20 sm:py-24 lg:py-28 border-t border-[#E5DDD3]"
+      className="bg-[#11100F] py-20 sm:py-24 lg:py-28 border-t border-[#2C2723]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Studio Trust & Process */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="editorial-eyebrow text-[#B5654D]">Date Availability &amp; Custom Quote</p>
-              <h2 className="mt-3 font-editorial text-3xl sm:text-4xl lg:text-[2.85rem] font-normal text-[#1F1C1A]">
-                Let&apos;s begin writing <span className="italic text-[#B5654D]">your story</span>
+              <p className="editorial-eyebrow text-[#C4A46D]">Date Availability &amp; Custom Quote</p>
+              <h2 className="mt-3 font-editorial text-3xl sm:text-4xl lg:text-[2.85rem] font-normal text-[#F5EFE6]">
+                Let&apos;s begin writing <span className="italic text-[#D07D62]">your story</span>
               </h2>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#68615B]">
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#A99F94]">
                 We take on a curated calendar of weddings each season across {STUDIO_CONFIG.city}{' '}
                 and destination venues worldwide so every couple receives our full creative focus.
               </p>
 
               {/* Booking Process Steps */}
-              <div className="mt-9 space-y-5 border-t border-[#E5DDD3] pt-8">
-                <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#1F1C1A]">
+              <div className="mt-9 space-y-5 border-t border-[#2C2723] pt-8">
+                <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#F5EFE6]">
                   What happens next
                 </p>
                 {[
@@ -153,10 +153,10 @@ export default function InquirySection({ preselectedCollection }) {
                   },
                 ].map((item) => (
                   <div key={item.step} className="flex items-start gap-4">
-                    <span className="font-serif text-xl italic text-[#B5654D]">{item.step}</span>
+                    <span className="font-serif text-xl italic text-[#C4A46D]">{item.step}</span>
                     <div>
-                      <h3 className="text-sm font-semibold text-[#1F1C1A]">{item.title}</h3>
-                      <p className="mt-0.5 text-sm text-[#68615B]">{item.desc}</p>
+                      <h3 className="text-sm font-semibold text-[#F5EFE6]">{item.title}</h3>
+                      <p className="mt-0.5 text-sm text-[#A99F94]">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -164,27 +164,27 @@ export default function InquirySection({ preselectedCollection }) {
             </div>
 
             {/* Direct Contact Card */}
-            <div className="mt-10 rounded-sm border border-[#E5DDD3] bg-[#FAF8F5] p-6 space-y-3">
-              <div className="flex items-center gap-2.5 text-sm text-[#1F1C1A]">
-                <MapPin className="h-4 w-4 text-[#B5654D]" strokeWidth={1.5} />
+            <div className="mt-10 rounded-sm border border-[#2C2723] bg-[#1A1715] p-6 space-y-3">
+              <div className="flex items-center gap-2.5 text-sm text-[#F5EFE6]/90">
+                <MapPin className="h-4 w-4 text-[#D07D62]" strokeWidth={1.5} />
                 <span>
                   Studio: {STUDIO_CONFIG.neighborhood} · Travelling Worldwide
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-[#1F1C1A]">
-                <Phone className="h-4 w-4 text-[#B5654D]" strokeWidth={1.5} />
+              <div className="flex items-center gap-2.5 text-sm text-[#F5EFE6]/90">
+                <Phone className="h-4 w-4 text-[#D07D62]" strokeWidth={1.5} />
                 <a
                   href={`tel:${STUDIO_CONFIG.phoneDisplay.replace(/\s+/g, '')}`}
-                  className="hover:text-[#B5654D] transition-colors"
+                  className="hover:text-[#C4A46D] transition-colors"
                 >
                   {STUDIO_CONFIG.phoneDisplay}
                 </a>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-[#1F1C1A]">
-                <Mail className="h-4 w-4 text-[#B5654D]" strokeWidth={1.5} />
+              <div className="flex items-center gap-2.5 text-sm text-[#F5EFE6]/90">
+                <Mail className="h-4 w-4 text-[#D07D62]" strokeWidth={1.5} />
                 <a
                   href={`mailto:${STUDIO_CONFIG.email}`}
-                  className="hover:text-[#B5654D] transition-colors"
+                  className="hover:text-[#C4A46D] transition-colors"
                 >
                   {STUDIO_CONFIG.email}
                 </a>
@@ -194,46 +194,46 @@ export default function InquirySection({ preselectedCollection }) {
 
           {/* Right Column: Interactive Form or Confirmation Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-sm border border-[#E5DDD3] bg-[#FAF8F5] p-7 sm:p-10 shadow-[0_24px_60px_-34px_rgba(31,28,26,0.16)]">
+            <div className="rounded-sm border border-[#2C2723] bg-[#1A1715] p-7 sm:p-10 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.85)]">
               {submittedData ? (
                 <div className="animate-fade-up py-4">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#B5654D]/12 text-[#B5654D]">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#B5654D]/20 text-[#D07D62]">
                     <Check className="h-6 w-6" strokeWidth={1.75} />
                   </div>
 
-                  <p className="mt-6 editorial-eyebrow text-[#B5654D]">
+                  <p className="mt-6 editorial-eyebrow text-[#C4A46D]">
                     Inquiry Ready · {STUDIO_CONFIG.bookingYears} Calendar
                   </p>
-                  <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#1F1C1A]">
+                  <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#F5EFE6]">
                     Thank you, {submittedData.coupleNames}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#68615B]">
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A99F94]">
                     Your wedding brief has been captured. For immediate Muhurtham date confirmation
                     and fastest response from our Chennai studio, send your inquiry directly to our
                     WhatsApp desk with one click below.
                   </p>
 
                   {/* Summary Snapshot */}
-                  <div className="mt-7 rounded-sm border border-[#E5DDD3] bg-[#F4EFE8]/60 p-5 text-sm space-y-2">
-                    <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5DDD3]/80 pb-2">
-                      <span className="text-[#68615B]">Wedding Date(s)</span>
-                      <span className="font-medium text-[#1F1C1A]">
+                  <div className="mt-7 rounded-sm border border-[#2C2723] bg-[#121110] p-5 text-sm space-y-2">
+                    <div className="flex flex-wrap justify-between gap-2 border-b border-[#2C2723] pb-2">
+                      <span className="text-[#A99F94]">Wedding Date(s)</span>
+                      <span className="font-medium text-[#F5EFE6]">
                         {submittedData.weddingDates}
                       </span>
                     </div>
-                    <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5DDD3]/80 pb-2">
-                      <span className="text-[#68615B]">City / Venue</span>
-                      <span className="font-medium text-[#1F1C1A]">{submittedData.cityVenue}</span>
+                    <div className="flex flex-wrap justify-between gap-2 border-b border-[#2C2723] pb-2">
+                      <span className="text-[#A99F94]">City / Venue</span>
+                      <span className="font-medium text-[#F5EFE6]">{submittedData.cityVenue}</span>
                     </div>
-                    <div className="flex flex-wrap justify-between gap-2 border-b border-[#E5DDD3]/80 pb-2">
-                      <span className="text-[#68615B]">Events</span>
-                      <span className="font-medium text-[#1F1C1A]">
+                    <div className="flex flex-wrap justify-between gap-2 border-b border-[#2C2723] pb-2">
+                      <span className="text-[#A99F94]">Events</span>
+                      <span className="font-medium text-[#F5EFE6]">
                         {submittedData.events.join(', ')}
                       </span>
                     </div>
                     <div className="flex flex-wrap justify-between gap-2">
-                      <span className="text-[#68615B]">Estimated Guests</span>
-                      <span className="font-medium text-[#1F1C1A]">
+                      <span className="text-[#A99F94]">Estimated Guests</span>
+                      <span className="font-medium text-[#F5EFE6]">
                         {submittedData.guestCount}
                       </span>
                     </div>
@@ -244,17 +244,23 @@ export default function InquirySection({ preselectedCollection }) {
                       href={buildWhatsAppUrl(submittedData)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2.5 rounded-sm bg-[#B5654D] px-7 py-4 text-xs font-medium tracking-[0.13em] uppercase text-[#FAF8F5] transition-colors hover:bg-[#9E523B]"
+                      className="btn-luxury-primary group px-7 py-4"
                     >
-                      <Sparkles className="h-4 w-4" strokeWidth={1.6} />
+                      <Sparkles
+                        className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                        strokeWidth={1.6}
+                      />
                       <span>Send Inquiry Directly on WhatsApp</span>
-                      <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
+                      <ChevronRight
+                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                        strokeWidth={1.6}
+                      />
                     </a>
 
                     <button
                       type="button"
                       onClick={() => setSubmittedData(null)}
-                      className="inline-flex items-center justify-center rounded-sm border border-[#E5DDD3] px-5 py-4 text-xs font-medium tracking-[0.12em] uppercase text-[#68615B] transition-colors hover:border-[#1F1C1A] hover:text-[#1F1C1A] cursor-pointer"
+                      className="btn-luxury-secondary px-6 py-4"
                     >
                       Edit Details
                     </button>
@@ -262,12 +268,12 @@ export default function InquirySection({ preselectedCollection }) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  <div className="flex items-center justify-between border-b border-[#E5DDD3] pb-4">
+                  <div className="flex items-center justify-between border-b border-[#2C2723] pb-4">
                     <div>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#1F1C1A]">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#F5EFE6]">
                         Check Date Availability
                       </h3>
-                      <p className="mt-1 text-xs text-[#68615B]">
+                      <p className="mt-1 text-xs text-[#A99F94]">
                         Fields marked with * help us prepare an accurate custom quote.
                       </p>
                     </div>
@@ -279,7 +285,7 @@ export default function InquirySection({ preselectedCollection }) {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="coupleNames"
-                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]"
+                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90"
                       >
                         Couple&apos;s Names *
                       </label>
@@ -289,14 +295,14 @@ export default function InquirySection({ preselectedCollection }) {
                         value={form.coupleNames}
                         onChange={(e) => handleFieldChange('coupleNames', e.target.value)}
                         placeholder="e.g., Shreya & Vikram"
-                        className={`mt-2 w-full rounded-sm border bg-[#FAF8F5] px-4 py-3 text-sm text-[#1F1C1A] placeholder:text-[#68615B]/60 focus:outline-none focus:ring-1 ${
+                        className={`mt-2 w-full rounded-sm border bg-[#121110] px-4 py-3 text-sm text-[#F5EFE6] placeholder:text-[#877D72] focus:outline-none focus:ring-1 ${
                           errors.coupleNames
-                            ? 'border-[#B5654D] focus:ring-[#B5654D]'
-                            : 'border-[#E5DDD3] focus:border-[#B5654D] focus:ring-[#B5654D]'
+                            ? 'border-[#D07D62] focus:ring-[#D07D62]'
+                            : 'border-[#302A25] focus:border-[#C4A46D] focus:ring-[#C4A46D]'
                         }`}
                       />
                       {errors.coupleNames && (
-                        <p className="mt-1.5 text-xs text-[#B5654D]">{errors.coupleNames}</p>
+                        <p className="mt-1.5 text-xs text-[#E38E73]">{errors.coupleNames}</p>
                       )}
                     </div>
 
@@ -304,7 +310,7 @@ export default function InquirySection({ preselectedCollection }) {
                     <div>
                       <label
                         htmlFor="whatsapp"
-                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]"
+                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90"
                       >
                         WhatsApp Number *
                       </label>
@@ -314,14 +320,14 @@ export default function InquirySection({ preselectedCollection }) {
                         value={form.whatsapp}
                         onChange={(e) => handleFieldChange('whatsapp', e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className={`mt-2 w-full rounded-sm border bg-[#FAF8F5] px-4 py-3 text-sm text-[#1F1C1A] placeholder:text-[#68615B]/60 focus:outline-none focus:ring-1 ${
+                        className={`mt-2 w-full rounded-sm border bg-[#121110] px-4 py-3 text-sm text-[#F5EFE6] placeholder:text-[#877D72] focus:outline-none focus:ring-1 ${
                           errors.whatsapp
-                            ? 'border-[#B5654D] focus:ring-[#B5654D]'
-                            : 'border-[#E5DDD3] focus:border-[#B5654D] focus:ring-[#B5654D]'
+                            ? 'border-[#D07D62] focus:ring-[#D07D62]'
+                            : 'border-[#302A25] focus:border-[#C4A46D] focus:ring-[#C4A46D]'
                         }`}
                       />
                       {errors.whatsapp && (
-                        <p className="mt-1.5 text-xs text-[#B5654D]">{errors.whatsapp}</p>
+                        <p className="mt-1.5 text-xs text-[#E38E73]">{errors.whatsapp}</p>
                       )}
                     </div>
 
@@ -329,7 +335,7 @@ export default function InquirySection({ preselectedCollection }) {
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]"
+                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90"
                       >
                         Email Address *
                       </label>
@@ -339,14 +345,14 @@ export default function InquirySection({ preselectedCollection }) {
                         value={form.email}
                         onChange={(e) => handleFieldChange('email', e.target.value)}
                         placeholder="you@example.com"
-                        className={`mt-2 w-full rounded-sm border bg-[#FAF8F5] px-4 py-3 text-sm text-[#1F1C1A] placeholder:text-[#68615B]/60 focus:outline-none focus:ring-1 ${
+                        className={`mt-2 w-full rounded-sm border bg-[#121110] px-4 py-3 text-sm text-[#F5EFE6] placeholder:text-[#877D72] focus:outline-none focus:ring-1 ${
                           errors.email
-                            ? 'border-[#B5654D] focus:ring-[#B5654D]'
-                            : 'border-[#E5DDD3] focus:border-[#B5654D] focus:ring-[#B5654D]'
+                            ? 'border-[#D07D62] focus:ring-[#D07D62]'
+                            : 'border-[#302A25] focus:border-[#C4A46D] focus:ring-[#C4A46D]'
                         }`}
                       />
                       {errors.email && (
-                        <p className="mt-1.5 text-xs text-[#B5654D]">{errors.email}</p>
+                        <p className="mt-1.5 text-xs text-[#E38E73]">{errors.email}</p>
                       )}
                     </div>
 
@@ -354,7 +360,7 @@ export default function InquirySection({ preselectedCollection }) {
                     <div>
                       <label
                         htmlFor="weddingDates"
-                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]"
+                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90"
                       >
                         Wedding Date(s) *
                       </label>
@@ -364,14 +370,14 @@ export default function InquirySection({ preselectedCollection }) {
                         value={form.weddingDates}
                         onChange={(e) => handleFieldChange('weddingDates', e.target.value)}
                         placeholder="e.g., 14–16 Nov 2026"
-                        className={`mt-2 w-full rounded-sm border bg-[#FAF8F5] px-4 py-3 text-sm text-[#1F1C1A] placeholder:text-[#68615B]/60 focus:outline-none focus:ring-1 ${
+                        className={`mt-2 w-full rounded-sm border bg-[#121110] px-4 py-3 text-sm text-[#F5EFE6] placeholder:text-[#877D72] focus:outline-none focus:ring-1 ${
                           errors.weddingDates
-                            ? 'border-[#B5654D] focus:ring-[#B5654D]'
-                            : 'border-[#E5DDD3] focus:border-[#B5654D] focus:ring-[#B5654D]'
+                            ? 'border-[#D07D62] focus:ring-[#D07D62]'
+                            : 'border-[#302A25] focus:border-[#C4A46D] focus:ring-[#C4A46D]'
                         }`}
                       />
                       {errors.weddingDates && (
-                        <p className="mt-1.5 text-xs text-[#B5654D]">{errors.weddingDates}</p>
+                        <p className="mt-1.5 text-xs text-[#E38E73]">{errors.weddingDates}</p>
                       )}
                     </div>
 
@@ -379,7 +385,7 @@ export default function InquirySection({ preselectedCollection }) {
                     <div>
                       <label
                         htmlFor="cityVenue"
-                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]"
+                        className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90"
                       >
                         Wedding City / Venue *
                       </label>
@@ -389,21 +395,21 @@ export default function InquirySection({ preselectedCollection }) {
                         value={form.cityVenue}
                         onChange={(e) => handleFieldChange('cityVenue', e.target.value)}
                         placeholder="e.g., ITC Grand Chola, Chennai"
-                        className={`mt-2 w-full rounded-sm border bg-[#FAF8F5] px-4 py-3 text-sm text-[#1F1C1A] placeholder:text-[#68615B]/60 focus:outline-none focus:ring-1 ${
+                        className={`mt-2 w-full rounded-sm border bg-[#121110] px-4 py-3 text-sm text-[#F5EFE6] placeholder:text-[#877D72] focus:outline-none focus:ring-1 ${
                           errors.cityVenue
-                            ? 'border-[#B5654D] focus:ring-[#B5654D]'
-                            : 'border-[#E5DDD3] focus:border-[#B5654D] focus:ring-[#B5654D]'
+                            ? 'border-[#D07D62] focus:ring-[#D07D62]'
+                            : 'border-[#302A25] focus:border-[#C4A46D] focus:ring-[#C4A46D]'
                         }`}
                       />
                       {errors.cityVenue && (
-                        <p className="mt-1.5 text-xs text-[#B5654D]">{errors.cityVenue}</p>
+                        <p className="mt-1.5 text-xs text-[#E38E73]">{errors.cityVenue}</p>
                       )}
                     </div>
                   </div>
 
                   {/* Events Needed Multi-Select Pills */}
                   <div>
-                    <span className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]">
+                    <span className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90">
                       Events Needed *
                     </span>
                     <div className="mt-2.5 flex flex-wrap gap-2.5">
@@ -415,10 +421,10 @@ export default function InquirySection({ preselectedCollection }) {
                             type="button"
                             onClick={() => toggleEvent(evt)}
                             aria-pressed={selected}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 cursor-pointer ${
+                            className={`btn-pill-luxury inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium ${
                               selected
-                                ? 'border-[#B5654D] bg-[#B5654D] text-[#FAF8F5]'
-                                : 'border-[#E5DDD3] bg-[#FAF8F5] text-[#68615B] hover:border-[#C4A46D] hover:text-[#1F1C1A]'
+                                ? 'border-[#B5654D] bg-[#B5654D] text-[#FAF8F5] shadow-[0_8px_20px_-8px_rgba(181,101,77,0.65)]'
+                                : 'border-[#302A25] bg-[#121110] text-[#A99F94] hover:border-[#C4A46D]/70 hover:text-[#F5EFE6]'
                             }`}
                           >
                             {selected && <Check className="h-3.5 w-3.5" strokeWidth={2} />}
@@ -428,13 +434,13 @@ export default function InquirySection({ preselectedCollection }) {
                       })}
                     </div>
                     {errors.events && (
-                      <p className="mt-1.5 text-xs text-[#B5654D]">{errors.events}</p>
+                      <p className="mt-1.5 text-xs text-[#E38E73]">{errors.events}</p>
                     )}
                   </div>
 
                   {/* Estimated Guest Count */}
                   <div>
-                    <span className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]">
+                    <span className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90">
                       Estimated Guest Count
                     </span>
                     <div className="mt-2.5 grid grid-cols-3 gap-2.5">
@@ -446,10 +452,10 @@ export default function InquirySection({ preselectedCollection }) {
                             type="button"
                             onClick={() => handleFieldChange('guestCount', count)}
                             aria-pressed={active}
-                            className={`rounded-sm border py-2.5 text-xs font-medium transition-all duration-200 cursor-pointer ${
+                            className={`btn-pill-luxury rounded-full border py-2.5 text-xs font-medium ${
                               active
-                                ? 'border-[#C4A46D] bg-[#C4A46D]/16 text-[#1F1C1A]'
-                                : 'border-[#E5DDD3] bg-[#FAF8F5] text-[#68615B] hover:border-[#C4A46D]/60'
+                                ? 'border-[#C4A46D] bg-[#C4A46D]/18 text-[#F5EFE6] shadow-[0_8px_20px_-10px_rgba(196,164,109,0.5)]'
+                                : 'border-[#302A25] bg-[#121110] text-[#A99F94] hover:border-[#C4A46D]/70 hover:text-[#F5EFE6]'
                             }`}
                           >
                             {count}
@@ -463,7 +469,7 @@ export default function InquirySection({ preselectedCollection }) {
                   <div>
                     <label
                       htmlFor="plans"
-                      className="block text-xs font-medium tracking-[0.12em] uppercase text-[#1F1C1A]"
+                      className="block text-xs font-medium tracking-[0.12em] uppercase text-[#F5EFE6]/90"
                     >
                       Tell us about your wedding plans
                     </label>
@@ -473,16 +479,19 @@ export default function InquirySection({ preselectedCollection }) {
                       value={form.plans}
                       onChange={(e) => handleFieldChange('plans', e.target.value)}
                       placeholder="Share your venue vibe, rituals, timings, or anything special you envision for your photos and film..."
-                      className="mt-2 w-full rounded-sm border border-[#E5DDD3] bg-[#FAF8F5] px-4 py-3 text-sm text-[#1F1C1A] placeholder:text-[#68615B]/60 focus:border-[#B5654D] focus:outline-none focus:ring-1 focus:ring-[#B5654D]"
+                      className="mt-2 w-full rounded-sm border border-[#302A25] bg-[#121110] px-4 py-3 text-sm text-[#F5EFE6] placeholder:text-[#877D72] focus:border-[#C4A46D] focus:outline-none focus:ring-1 focus:ring-[#C4A46D]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-sm bg-[#B5654D] px-7 py-4 text-xs font-medium tracking-[0.14em] uppercase text-[#FAF8F5] transition-colors duration-300 hover:bg-[#9E523B] cursor-pointer"
+                    className="btn-luxury-primary group w-full px-7 py-4"
                   >
                     <span>Check Availability &amp; Request Custom Quote</span>
-                    <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
+                    <ChevronRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      strokeWidth={1.6}
+                    />
                   </button>
                 </form>
               )}

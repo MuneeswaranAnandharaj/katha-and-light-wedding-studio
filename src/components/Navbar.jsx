@@ -46,8 +46,8 @@ export default function Navbar({ onBookClick }) {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5DDD3]/90 shadow-[0_6px_28px_-18px_rgba(31,28,26,0.18)]'
-            : 'bg-[#FAF8F5]/85 backdrop-blur-sm border-b border-[#E5DDD3]/50'
+            ? 'bg-[#11100F]/94 backdrop-blur-md border-b border-[#2C2723] shadow-[0_12px_36px_-18px_rgba(0,0,0,0.85)]'
+            : 'bg-[#11100F]/82 backdrop-blur-sm border-b border-[#2C2723]/60'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
@@ -57,10 +57,10 @@ export default function Navbar({ onBookClick }) {
             className="group flex flex-col focus:outline-none"
             aria-label={`${STUDIO_CONFIG.name} Home`}
           >
-            <span className="font-serif text-2xl sm:text-[1.7rem] font-medium tracking-[-0.02em] text-[#1F1C1A] leading-none">
-              Katha <span className="italic font-normal text-[#B5654D]">&amp;</span> Light
+            <span className="font-serif text-2xl sm:text-[1.7rem] font-medium tracking-[-0.02em] text-[#F5EFE6] leading-none">
+              Katha <span className="italic font-normal text-[#C4A46D]">&amp;</span> Light
             </span>
-            <span className="mt-1 text-[10px] tracking-[0.2em] uppercase text-[#68615B] transition-colors group-hover:text-[#1F1C1A]">
+            <span className="mt-1 text-[10px] tracking-[0.2em] uppercase text-[#A99F94] transition-colors group-hover:text-[#F5EFE6]">
               {STUDIO_CONFIG.tagline}
             </span>
           </a>
@@ -71,7 +71,7 @@ export default function Navbar({ onBookClick }) {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative py-1 text-[13px] font-medium tracking-[0.08em] uppercase text-[#68615B] transition-colors hover:text-[#1F1C1A] after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#B5654D] after:transition-all after:duration-300 hover:after:w-full"
+                className="relative py-1 text-[13px] font-medium tracking-[0.08em] uppercase text-[#A99F94] transition-colors hover:text-[#F5EFE6] after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[#C4A46D] after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -83,21 +83,24 @@ export default function Navbar({ onBookClick }) {
             <button
               type="button"
               onClick={handlePrimaryCta}
-              className="hidden sm:inline-flex items-center gap-2 rounded-sm bg-[#B5654D] px-5 py-2.5 text-xs font-medium tracking-[0.12em] uppercase text-[#FAF8F5] transition-all duration-300 hover:bg-[#9E523B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B5654D]/50 cursor-pointer"
+              className="btn-luxury-primary group hidden sm:inline-flex px-5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A46D]/60"
             >
-              <Calendar className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Calendar
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110"
+                strokeWidth={1.6}
+              />
               <span>Check Wedding Dates</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex lg:hidden items-center justify-center rounded-sm border border-[#E5DDD3] bg-[#FAF8F5] p-2 text-[#1F1C1A] transition-colors hover:border-[#B5654D] hover:text-[#B5654D] cursor-pointer"
+              className="btn-icon-luxury inline-flex lg:hidden items-center justify-center rounded-full border border-[#2C2723] bg-[#1E1B18] p-2.5 text-[#F5EFE6] hover:border-[#C4A46D] hover:text-[#C4A46D]"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
-                <X className="h-5 w-5" strokeWidth={1.5} />
+                <X className="h-5 w-5 transition-transform duration-300 rotate-90" strokeWidth={1.5} />
               ) : (
                 <Menu className="h-5 w-5" strokeWidth={1.5} />
               )}
@@ -106,24 +109,24 @@ export default function Navbar({ onBookClick }) {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer rendered outside header so backdrop-filter does not clip fixed positioning */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 top-[68px] z-50 lg:hidden flex justify-end">
           <div
-            className="absolute inset-0 bg-[#161514]/55 backdrop-blur-xs"
+            className="absolute inset-0 bg-[#0C0B0A]/80 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex h-full w-full max-w-sm flex-col justify-between bg-[#FAF8F5] border-l border-[#E5DDD3] px-7 py-8 shadow-2xl overflow-y-auto">
+          <div className="relative z-10 flex h-full w-full max-w-sm flex-col justify-between bg-[#171513] border-l border-[#2C2723] px-7 py-8 shadow-2xl overflow-y-auto">
             <div className="space-y-6">
-              <p className="editorial-eyebrow text-[#68615B]">Explore Studio</p>
+              <p className="editorial-eyebrow text-[#C4A46D]">Explore Studio</p>
               <nav className="flex flex-col space-y-4" aria-label="Mobile navigation">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={handleLinkClick}
-                    className="border-b border-[#E5DDD3]/80 pb-3 font-serif text-3xl text-[#1F1C1A] transition-colors hover:text-[#B5654D]"
+                    className="border-b border-[#2C2723] pb-3 font-serif text-3xl text-[#F5EFE6] transition-colors hover:text-[#C4A46D]"
                   >
                     {link.label}
                   </a>
@@ -131,16 +134,19 @@ export default function Navbar({ onBookClick }) {
               </nav>
             </div>
 
-            <div className="space-y-4 pt-6 border-t border-[#E5DDD3]">
+            <div className="space-y-4 pt-6 border-t border-[#2C2723]">
               <button
                 type="button"
                 onClick={handlePrimaryCta}
-                className="flex w-full items-center justify-center gap-2 rounded-sm bg-[#B5654D] px-6 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-[#FAF8F5] transition-colors hover:bg-[#9E523B] cursor-pointer"
+                className="btn-luxury-primary group w-full px-6 py-3.5"
               >
-                <Calendar className="h-4 w-4" strokeWidth={1.5} />
+                <Calendar
+                  className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.6}
+                />
                 <span>Check Wedding Dates</span>
               </button>
-              <p className="text-center text-xs text-[#68615B]">
+              <p className="text-center text-xs text-[#A99F94]">
                 {STUDIO_CONFIG.neighborhood} · Worldwide Destinations
               </p>
             </div>

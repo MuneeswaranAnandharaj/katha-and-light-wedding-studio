@@ -4,26 +4,31 @@
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-alabaster: #FAF8F5;
-  --color-paper: #F4EFE8;
-  --color-darkroom: #161514;
-  --color-darkroom-elevated: #201E1C;
-  --color-ivory: #F7F4EF;
-  --color-espresso: #1F1C1A;
-  --color-taupe: #68615B;
+  --color-obsidian: #11100F;
+  --color-charcoal: #171513;
+  --color-umber: #1E1B18;
+  --color-darkroom: #0C0B0A;
+  --color-ivory: #F5EFE6;
+  --color-pewter: #A99F94;
   --color-copper: #B5654D;
-  --color-copper-hover: #9E523B;
+  --color-copper-glow: #D07D62;
   --color-gold: #C4A46D;
-  --color-sand: #E5DDD3;
+  --color-bronze: #2C2723;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: #FAF8F5;
-    color: #1F1C1A;
+    background-color: #11100F;
+    color: #F5EFE6;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #11100F;
+    color: #F5EFE6;
   }
 
   h1,
@@ -33,6 +38,166 @@
   .font-editorial {
     font-family: var(--font-serif);
     letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .btn-luxury-primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(217, 139, 114, 0.55);
+    background: linear-gradient(135deg, #b5654d 0%, #c87458 55%, #a85840 100%);
+    color: #faf8f5;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 30px -12px rgba(181, 101, 77, 0.65),
+      inset 0 1px 0 rgba(255, 240, 224, 0.25);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.32s ease,
+      filter 0.32s ease;
+    cursor: pointer;
+  }
+
+  .btn-luxury-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 244, 224, 0.28) 48%,
+      transparent 76%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-luxury-primary:hover {
+    transform: translateY(-2px);
+    border-color: rgba(196, 164, 109, 0.85);
+    box-shadow: 0 18px 38px -10px rgba(196, 164, 109, 0.45),
+      0 8px 24px -8px rgba(181, 101, 77, 0.6),
+      inset 0 1px 0 rgba(255, 244, 224, 0.4);
+  }
+
+  .btn-luxury-primary:hover::before {
+    transform: translateX(120%);
+  }
+
+  .btn-luxury-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-luxury-primary > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-luxury-secondary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(196, 164, 109, 0.42);
+    background: rgba(23, 21, 19, 0.72);
+    backdrop-filter: blur(10px);
+    color: #f5efe6;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 0 rgba(245, 239, 230, 0.08);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.32s ease,
+      background-color 0.32s ease,
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.32s ease;
+    cursor: pointer;
+  }
+
+  .btn-luxury-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(196, 164, 109, 0.22) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-luxury-secondary:hover {
+    transform: translateY(-2px);
+    border-color: #c4a46d;
+    background-color: rgba(196, 164, 109, 0.14);
+    color: #faf8f5;
+    box-shadow: 0 14px 32px -12px rgba(196, 164, 109, 0.38),
+      inset 0 1px 0 rgba(196, 164, 109, 0.28);
+  }
+
+  .btn-luxury-secondary:hover::before {
+    transform: translateX(120%);
+  }
+
+  .btn-luxury-secondary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-luxury-secondary > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-pill-luxury {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.26s ease,
+      background-color 0.26s ease,
+      color 0.26s ease,
+      box-shadow 0.26s ease;
+    cursor: pointer;
+  }
+
+  .btn-pill-luxury:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 20px -10px rgba(196, 164, 109, 0.38);
+  }
+
+  .btn-pill-luxury:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .btn-icon-luxury {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease,
+      background-color 0.28s ease,
+      color 0.28s ease,
+      box-shadow 0.28s ease;
+    cursor: pointer;
+  }
+
+  .btn-icon-luxury:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 22px rgba(196, 164, 109, 0.32);
+  }
+
+  .btn-icon-luxury:active {
+    transform: scale(0.95);
   }
 }
 
@@ -53,7 +218,8 @@
 
   .editorial-rule {
     height: 1px;
-    background: linear-gradient(90deg, transparent, #E5DDD3 20%, #E5DDD3 80%, transparent);
+    background: linear-gradient(90deg, transparent, #2C2723 20%, #C4A46D 50%, #2C2723 80%, transparent);
+    opacity: 0.55;
   }
 }
 
@@ -120,4 +286,22 @@
 
 .animate-modal-reveal {
   animation: modalReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-luxury-primary,
+  .btn-luxury-primary::before,
+  .btn-luxury-secondary,
+  .btn-luxury-secondary::before,
+  .btn-pill-luxury,
+  .btn-icon-luxury {
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-luxury-primary:hover,
+  .btn-luxury-secondary:hover,
+  .btn-pill-luxury:hover,
+  .btn-icon-luxury:hover {
+    transform: none;
+  }
 }

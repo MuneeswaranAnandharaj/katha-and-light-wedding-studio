@@ -40,7 +40,7 @@ export default function LightboxModal({ items, activeIndex, onClose, onNavigate 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#161514]/96 text-[#F7F4EF] backdrop-blur-md animate-modal-reveal"
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0C0B0A]/96 text-[#F5EFE6] backdrop-blur-md animate-modal-reveal"
       role="dialog"
       aria-modal="true"
       aria-label={`${activeItem.couple} — ${activeItem.ceremony}`}
@@ -62,10 +62,10 @@ export default function LightboxModal({ items, activeIndex, onClose, onNavigate 
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F4EF]/20 bg-[#201E1C] text-[#F7F4EF] transition-colors hover:border-[#C4A46D] hover:text-[#C4A46D] cursor-pointer"
+          className="btn-icon-luxury group inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F4EF]/20 bg-[#201E1C] text-[#F7F4EF] hover:border-[#C4A46D] hover:text-[#C4A46D]"
           aria-label="Close lightbox"
         >
-          <X className="h-5 w-5" strokeWidth={1.5} />
+          <X className="h-5 w-5 transition-transform duration-300 group-hover:rotate-90" strokeWidth={1.5} />
         </button>
       </div>
 
@@ -77,10 +77,10 @@ export default function LightboxModal({ items, activeIndex, onClose, onNavigate 
         <button
           type="button"
           onClick={() => onNavigate((activeIndex - 1 + items.length) % items.length)}
-          className="absolute left-3 sm:left-6 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F4EF]/20 bg-[#161514]/75 text-[#F7F4EF] transition-all hover:border-[#C4A46D] hover:bg-[#B5654D] cursor-pointer"
+          className="btn-icon-luxury group absolute left-3 sm:left-6 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F4EF]/20 bg-[#161514]/75 text-[#F7F4EF] hover:border-[#C4A46D] hover:bg-[#B5654D]"
           aria-label="Previous photograph"
         >
-          <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+          <ChevronLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5" strokeWidth={1.5} />
         </button>
 
         <figure className="relative flex max-h-[72vh] max-w-5xl items-center justify-center">
@@ -104,10 +104,10 @@ export default function LightboxModal({ items, activeIndex, onClose, onNavigate 
         <button
           type="button"
           onClick={() => onNavigate((activeIndex + 1) % items.length)}
-          className="absolute right-3 sm:right-6 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F4EF]/20 bg-[#161514]/75 text-[#F7F4EF] transition-all hover:border-[#C4A46D] hover:bg-[#B5654D] cursor-pointer"
+          className="btn-icon-luxury group absolute right-3 sm:right-6 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F4EF]/20 bg-[#161514]/75 text-[#F7F4EF] hover:border-[#C4A46D] hover:bg-[#B5654D]"
           aria-label="Next photograph"
         >
-          <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+          <ChevronRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
         </button>
       </div>
 

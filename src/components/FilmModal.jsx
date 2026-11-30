@@ -67,14 +67,14 @@ export default function FilmModal({ film, onClose, onInquire }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#161514]/95 p-4 sm:p-8 backdrop-blur-md animate-modal-reveal"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0B0A]/95 p-4 sm:p-8 backdrop-blur-md animate-modal-reveal"
       role="dialog"
       aria-modal="true"
       aria-label={`Film preview: ${film.title}`}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl overflow-hidden rounded-sm border border-[#2F2B28] bg-[#161514] text-[#F7F4EF] shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
+        className="w-full max-w-5xl overflow-hidden rounded-sm border border-[#2C2723] bg-[#11100F] text-[#F5EFE6] shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
@@ -89,10 +89,10 @@ export default function FilmModal({ film, onClose, onInquire }) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F4EF]/20 text-[#F7F4EF] transition-colors hover:border-[#C4A46D] hover:text-[#C4A46D] cursor-pointer"
+            className="btn-icon-luxury group inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F4EF]/20 text-[#F7F4EF] hover:border-[#C4A46D] hover:text-[#C4A46D]"
             aria-label="Close film preview"
           >
-            <X className="h-4 w-4" strokeWidth={1.5} />
+            <X className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" strokeWidth={1.5} />
           </button>
         </div>
 
@@ -226,9 +226,12 @@ export default function FilmModal({ film, onClose, onInquire }) {
               onClose();
               onInquire();
             }}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-[#B5654D] px-6 py-3 text-xs font-medium tracking-[0.13em] uppercase text-[#FAF8F5] transition-colors hover:bg-[#9E523B] cursor-pointer"
+            className="btn-luxury-primary group shrink-0 px-6 py-3"
           >
-            <Calendar className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <Calendar
+              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110"
+              strokeWidth={1.6}
+            />
             <span>Book Film Crew</span>
           </button>
         </div>

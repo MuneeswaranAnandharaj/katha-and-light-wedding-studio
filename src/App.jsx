@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#FAF8F5] text-[#1F1C1A]">
+    <div id="top" className="min-h-screen bg-[#11100F] text-[#F5EFE6]">
       <Navbar onBookClick={scrollToInquiry} />
 
       <main>
