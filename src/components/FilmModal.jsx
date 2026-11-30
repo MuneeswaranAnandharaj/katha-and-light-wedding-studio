@@ -111,9 +111,9 @@ export default function FilmModal({ film, onClose, onInquire }) {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161514]/90 via-transparent to-[#161514]/45" />
 
           {/* Top Left Technical Badge */}
-          <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-[#F7F4EF]/20 bg-[#161514]/65 px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-[#F7F4EF]/85 backdrop-blur-sm">
+          <div className="absolute left-3 top-3 sm:left-5 sm:top-5 flex items-center gap-2 rounded-full border border-[#F7F4EF]/20 bg-[#161514]/70 px-2.5 py-1 sm:px-3 text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#F7F4EF]/85 backdrop-blur-sm">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#B5654D]" />
-            <span>4K Anamorphic Reel · {film.tag}</span>
+            <span>4K Reel · {film.tag}</span>
           </div>
 
           {/* Center Play/Pause Overlay */}
@@ -124,14 +124,14 @@ export default function FilmModal({ film, onClose, onInquire }) {
             aria-label={isPlaying ? 'Pause preview reel' : 'Play preview reel'}
           >
             <span
-              className={`flex h-16 w-16 items-center justify-center rounded-full border border-[#F7F4EF]/45 bg-[#161514]/65 text-[#F7F4EF] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#C4A46D] group-hover:bg-[#B5654D] ${
+              className={`flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-[#F7F4EF]/45 bg-[#161514]/65 text-[#F7F4EF] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#C4A46D] group-hover:bg-[#B5654D] ${
                 isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
               }`}
             >
               {isPlaying ? (
-                <Pause className="h-6 w-6" strokeWidth={1.5} />
+                <Pause className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} />
               ) : (
-                <Play className="ml-0.5 h-6 w-6 fill-current" strokeWidth={1.5} />
+                <Play className="ml-0.5 h-5 w-5 sm:h-6 sm:w-6 fill-current" strokeWidth={1.5} />
               )}
             </span>
           </button>

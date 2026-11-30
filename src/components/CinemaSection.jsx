@@ -26,7 +26,7 @@ export default function CinemaSection({ onPlayFilm }) {
           </p>
         </div>
 
-        {/* Featured 16:9 Widescreen Film Cover Card */}
+        {/* Featured 16:9 Widescreen Film Cover Card (stacked below media on mobile/tablet, editorial overlay on desktop lg+) */}
         <div className="mt-12">
           <article
             onClick={() => onPlayFilm(FEATURED_FILM)}
@@ -39,52 +39,63 @@ export default function CinemaSection({ onPlayFilm }) {
             role="button"
             tabIndex={0}
             aria-label={`Play featured wedding teaser film: ${FEATURED_FILM.title}`}
-            className="group relative aspect-video w-full overflow-hidden rounded-sm border border-[#2C2723] bg-[#171513] transition-colors duration-300 hover:border-[#C4A46D]/60 cursor-pointer"
+            className="group relative overflow-hidden rounded-sm border border-[#2C2723] bg-[#171513] transition-colors duration-300 hover:border-[#C4A46D]/60 cursor-pointer"
           >
-            <img
-              src={FEATURED_FILM.coverSrc}
-              alt={FEATURED_FILM.title}
-              className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
-            />
+            <div className="relative aspect-[16/10] sm:aspect-video w-full overflow-hidden">
+              <img
+                src={FEATURED_FILM.coverSrc}
+                alt={FEATURED_FILM.title}
+                className="h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+              />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A]/92 via-[#0C0B0A]/35 to-[#0C0B0A]/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A]/90 via-[#0C0B0A]/25 to-[#0C0B0A]/30" />
 
-            {/* Top Label */}
-            <div className="absolute left-5 top-5 sm:left-8 sm:top-8 flex items-center gap-2.5 rounded-full border border-[#F5EFE6]/20 bg-[#0C0B0A]/70 px-3.5 py-1.5 text-[10px] font-medium tracking-[0.18em] uppercase text-[#C4A46D] backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B5654D]" />
-              <span>Featured Film · {FEATURED_FILM.duration}</span>
-            </div>
+              {/* Top Label */}
+              <div className="absolute left-4 top-4 sm:left-6 sm:top-6 lg:left-8 lg:top-8 flex items-center gap-2 rounded-full border border-[#F5EFE6]/20 bg-[#0C0B0A]/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#C4A46D] backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B5654D]" />
+                <span>Featured Film · {FEATURED_FILM.duration}</span>
+              </div>
 
-            {/* Animated Center Play Teaser Button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative flex items-center gap-4">
-                <span className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center">
-                  <span className="animate-pulse-ring absolute inset-0 rounded-full border border-[#C4A46D]/70" />
-                  <span className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full border border-[#F5EFE6]/50 bg-[#0C0B0A]/65 text-[#F5EFE6] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#C4A46D] group-hover:bg-[#B5654D] group-hover:shadow-[0_0_32px_rgba(196,164,109,0.45)]">
-                    <Play className="ml-1 h-6 w-6 sm:h-7 sm:w-7 fill-current transition-transform duration-300 group-hover:scale-105" strokeWidth={1.4} />
+              {/* Dead-Center Play Teaser Button */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative flex flex-col items-center gap-3">
+                  <span className="relative flex h-14 w-14 sm:h-16 sm:w-16 lg:h-20 lg:w-20 items-center justify-center">
+                    <span className="animate-pulse-ring absolute inset-0 rounded-full border border-[#C4A46D]/70" />
+                    <span className="relative flex h-14 w-14 sm:h-16 sm:w-16 lg:h-20 lg:w-20 items-center justify-center rounded-full border border-[#F5EFE6]/50 bg-[#0C0B0A]/65 text-[#F5EFE6] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#C4A46D] group-hover:bg-[#B5654D] group-hover:shadow-[0_0_32px_rgba(196,164,109,0.45)]">
+                      <Play
+                        className="ml-0.5 h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 fill-current transition-transform duration-300 group-hover:scale-105"
+                        strokeWidth={1.4}
+                      />
+                    </span>
                   </span>
-                </span>
-                <span className="hidden sm:inline-block rounded-full border border-[#F5EFE6]/25 bg-[#0C0B0A]/70 px-4 py-1.5 text-xs font-medium tracking-[0.16em] uppercase text-[#F5EFE6] backdrop-blur-sm transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#C4A46D] group-hover:bg-[#171513] group-hover:text-[#C4A46D]">
-                  Play Teaser
-                </span>
+                  <span className="hidden lg:inline-block rounded-full border border-[#F5EFE6]/25 bg-[#0C0B0A]/70 px-4 py-1.5 text-xs font-medium tracking-[0.16em] uppercase text-[#F5EFE6] backdrop-blur-sm transition-all duration-300 group-hover:border-[#C4A46D] group-hover:bg-[#171513] group-hover:text-[#C4A46D]">
+                    Play Teaser
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Bottom Caption */}
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            {/* Caption Block: Cleanly stacked below video on mobile/tablet, overlaid cleanly on desktop lg+ */}
+            <div className="p-6 sm:p-7 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-gradient-to-t lg:from-[#0C0B0A]/95 lg:via-[#0C0B0A]/70 lg:to-transparent lg:p-10 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#C4A46D]">
-                  {FEATURED_FILM.tag}
-                </p>
-                <h3 className="mt-1 font-serif text-2xl sm:text-4xl font-normal text-[#F5EFE6]">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 lg:block">
+                  <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#C4A46D]">
+                    {FEATURED_FILM.tag}
+                  </p>
+                  <span className="inline-flex lg:hidden items-center gap-1 text-xs text-[#A99F94]">
+                    <MapPin className="h-3 w-3 text-[#D07D62]" strokeWidth={1.5} />
+                    {FEATURED_FILM.location}
+                  </span>
+                </div>
+                <h3 className="mt-2 lg:mt-1 font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#F5EFE6] leading-snug group-hover:text-[#C4A46D] lg:group-hover:text-[#F5EFE6] transition-colors">
                   {FEATURED_FILM.title}
                 </h3>
-                <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-[#F5EFE6]/78 hidden sm:block">
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A99F94] lg:text-[#F5EFE6]/80">
                   {FEATURED_FILM.description}
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs text-[#F5EFE6]/78 shrink-0">
+              <div className="hidden lg:flex items-center gap-1.5 text-xs text-[#F5EFE6]/80 shrink-0">
                 <MapPin className="h-3.5 w-3.5 text-[#D07D62]" strokeWidth={1.5} />
                 <span>{FEATURED_FILM.location}</span>
               </div>
@@ -117,20 +128,23 @@ export default function CinemaSection({ onPlayFilm }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A]/92 via-[#0C0B0A]/25 to-transparent" />
 
-                <div className="absolute right-5 top-5 rounded-full border border-[#F5EFE6]/20 bg-[#0C0B0A]/70 px-3 py-1 text-[10px] tracking-[0.16em] uppercase text-[#F5EFE6]/85 backdrop-blur-sm">
+                <div className="absolute right-4 top-4 sm:right-5 sm:top-5 rounded-full border border-[#F5EFE6]/20 bg-[#0C0B0A]/70 px-3 py-1 text-[10px] tracking-[0.16em] uppercase text-[#F5EFE6]/85 backdrop-blur-sm">
                   {film.duration}
                 </div>
 
                 {/* Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F5EFE6]/45 bg-[#0C0B0A]/65 text-[#F5EFE6] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#C4A46D] group-hover:bg-[#B5654D] group-hover:shadow-[0_0_28px_rgba(196,164,109,0.45)]">
-                    <Play className="ml-0.5 h-5 w-5 fill-current transition-transform duration-300 group-hover:scale-105" strokeWidth={1.5} />
+                    <Play
+                      className="ml-0.5 h-5 w-5 fill-current transition-transform duration-300 group-hover:scale-105"
+                      strokeWidth={1.5}
+                    />
                   </span>
                 </div>
               </div>
 
               <div className="p-6 sm:p-7">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#C4A46D]">
                     {film.tag}
                   </span>
