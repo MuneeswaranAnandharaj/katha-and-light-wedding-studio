@@ -221,6 +221,15 @@
     background: linear-gradient(90deg, transparent, #2C2723 20%, #C4A46D 50%, #2C2723 80%, transparent);
     opacity: 0.55;
   }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes fadeInUp {
